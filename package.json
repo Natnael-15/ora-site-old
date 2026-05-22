@@ -1,5 +1,6 @@
 {
   "name": "ora-site",
+  "description": "Interactive real-time cinematic 3D viewport configuration workspace and material synthesis sandbox",
   "private": true,
   "version": "0.0.0",
   "type": "module",
