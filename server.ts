@@ -11,12 +11,12 @@ const PORT = 3000;
 
 app.use(express.json());
 
-// Lazy-initialized Gemini Client
+// Lazy-initialized AI API Client
 let aiClient: GoogleGenAI | null = null;
-function getGeminiClient(): GoogleGenAI | null {
+function getAIClient(): GoogleGenAI | null {
   if (!aiClient) {
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (apiKey && apiKey !== "MY_GEMINI_API_KEY" && apiKey.trim() !== "") {
+    const apiKey = process.env.AI_API_KEY;
+    if (apiKey && apiKey !== "MY_AI_API_KEY" && apiKey.trim() !== "") {
       aiClient = new GoogleGenAI({
         apiKey: apiKey,
         httpOptions: {
@@ -88,18 +88,18 @@ const FALLBACK_SCENES: Record<string, any> = {
   }
 };
 
-// API Endpoint to Generate Cinematic Render Setup using Gemini API
+// API Endpoint to Generate Cinematic Render Setup using AI API
 app.post("/api/generate-scene", async (req, res) => {
   const { prompt, presetType } = req.body;
   if (!prompt || typeof prompt !== "string") {
     return res.status(400).json({ error: "Missing or invalid prompt parameter." });
   }
 
-  const ai = getGeminiClient();
+  const ai = getAIClient();
 
   if (!ai) {
     // If no real API key is configured, return beautifully-aligned, smart responses
-    console.log("No valid GEMINI_API_KEY found, providing crafted preloaded configuration");
+    console.log("No valid AI_API_KEY found, providing crafted preloaded configuration");
     const fallbackKey = presetType && FALLBACK_SCENES[presetType] ? presetType : "scifi_corridor";
     const selectedFallback = FALLBACK_SCENES[fallbackKey];
     
@@ -181,17 +181,17 @@ Return a JSON object with this exact typescript structure:
 
     if (response && response.text) {
       const generatedData = JSON.parse(response.text.trim());
-      return res.json({ sceneConfig: generatedData, source: "gemini_3_5_flash_live" });
+      return res.json({ sceneConfig: generatedData, source: "ai_api_live" });
     } else {
-      throw new Error("Empty response from Gemini");
+      throw new Error("Empty response from AI API");
     }
   } catch (error: any) {
-    console.error("Gemini Generation failed:", error);
+    console.error("AI API Generation failed:", error);
     // Return graceful placeholder config rather than fatal crash
     return res.json({
       sceneConfig: FALLBACK_SCENES.scifi_corridor,
       source: "error_fallback_mode_active",
-      message: error.message || "Failed to query Gemini safely"
+      message: error.message || "Failed to query AI API safely"
     });
   }
 });
@@ -203,11 +203,11 @@ app.post("/api/generate-material", async (req, res) => {
     return res.status(400).json({ error: "Missing or invalid materialPrompt parameter." });
   }
 
-  const ai = getGeminiClient();
+  const ai = getAIClient();
 
   if (!ai) {
     // Elegant local procedural fallback for different material description words
-    console.log("No valid GEMINI_API_KEY for material synthesis, constructing offline shader calculation");
+    console.log("No valid AI_API_KEY for material synthesis, constructing offline shader calculation");
     const desc = materialPrompt.toLowerCase();
     let name = materialPrompt.substring(0, 24).replace(/\w\S*/g, (w) => w.charAt(0).toUpperCase() + w.substr(1).toLowerCase());
     let roughness = "0.50";
@@ -263,12 +263,12 @@ Provide the output in structured JSON format matching this schema:
 
     if (response && response.text) {
       const generatedMat = JSON.parse(response.text.trim());
-      return res.json({ material: generatedMat, source: "gemini_3_5_flash_live_material" });
+      return res.json({ material: generatedMat, source: "ai_api_live_material" });
     } else {
-      throw new Error("Empty response from Gemini");
+      throw new Error("Empty response from AI API");
     }
   } catch (error: any) {
-    console.error("Gemini Material synth failed:", error);
+    console.error("AI API Material synth failed:", error);
     return res.json({
       material: { name: materialPrompt, roughness: "0.50", metallic: "0.40" },
       source: "error_fallback_shader_default"
@@ -283,7 +283,7 @@ app.post("/api/chat", async (req, res) => {
     return res.status(400).json({ error: "Missing or invalid message parameter." });
   }
 
-  const ai = getGeminiClient();
+  const ai = getAIClient();
 
   if (!ai) {
     // Beautiful offline intelligent copilot responses matching the tone of ORA LABS
@@ -318,12 +318,12 @@ Keep explanations concise, professional, elegant, and informative. Avoid self-pr
     });
 
     if (response && response.text) {
-      return res.json({ reply: response.text, source: "gemini_3_5_flash_live_chat" });
+      return res.json({ reply: response.text, source: "ai_api_live_chat" });
     } else {
       throw new Error("Empty response from AI");
     }
   } catch (error: any) {
-    console.error("Gemini Copilot chat failed:", error);
+    console.error("AI API Copilot chat failed:", error);
     return res.json({
       reply: "Apologies, the live neural pipeline is busy refining light fields. Let me assist you offline: try resetting your prompt or exploring our ready-to-test 3D viewport modes!",
       source: "error_fallback_copilot_mode"

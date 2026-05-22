@@ -190,7 +190,7 @@ export default function App() {
     }
   };
 
-  // Trigger real backend Gemini scene generation
+  // Trigger real backend AI API scene generation
   const handleGerativeRender = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!promptInput.trim() || isRendering) return;
