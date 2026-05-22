@@ -1,75 +1,108 @@
-# ORA — Cinematic Creative Studio
+<div align="center">
 
-An interactive, ultra-premium 3D cinematic viewport configuration workspace and material synthesis sandbox. Built for professional lighting artists, modelers, and technical directors, ORA combines real-time physical simulation panels with a procedural synthesis pipeline to speed up look-development.
+# 🌌 ORA — Cinematic Creative Studio
 
-## Live Demo
-Experience the production environment live: [decoy-pi.vercel.app](https://decoy-pi.vercel.app)
+[![Website](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge&logo=vercel&logoColor=white&color=000)](https://ora-site-pi.vercel.app)
+[![Tech Stack](https://img.shields.io/badge/Tech-React_19_%2B_Vite_%2B_Express-blue?style=for-the-badge&logo=react&logoColor=white&color=0A0A0B)](https://ora-site-pi.vercel.app)
+[![Build Status](https://img.shields.io/badge/Vercel-Deployed-success?style=for-the-badge&logo=vercel&logoColor=white&color=000000)](https://ora-site-pi.vercel.app)
 
----
+<p align="center">
+  <strong>An interactive, ultra-premium 3D cinematic viewport configuration workspace and material synthesis sandbox.</strong>
+</p>
 
-## Key Features
+*Built for professional lighting artists, 3D modelers, and technical directors, ORA merges real-time physical look-dev panels with a serverless synthesis engine.*
 
-- **Active Production Canvas**: A rich, dark-mode 3D viewport canvas showcasing responsive adjustments for focal length anamorphic squeeze, volumetric fog dispersion, physical exposure, depth-of-field, and chromatic lens aberration.
-- **Preconfigured Environment Presets**: Out-of-the-box setups representing complex cinematic spaces:
-  - *Sci-Fi Corridor*: High-contrast cyan rim-lighting paired with sodium floor leakage.
-  - *Rainy Tokyo Alley*: Glowing neon billboards reflecting into wet cobblestone puddle mirrors.
-  - *Orbital Solitude Station*: Ultra-wide solar bay overlooking a planetary curve.
-- **Material Synthesis Sandbox**: Input a descriptive material name (e.g. *wet obsidian metal*, *corroded gold*, *rough mossy basalt*) to generate accurate metallic, roughness, and shader attribute outputs in real-time.
-- **Interactive Technical Copilot**: A built-in rendering assistant to answer physical lighting questions, provide composition tips, and suggest shader setups.
-- **Bento Workspace Utilities**: Demonstrates secondary animation physics, retopology quad loops, skeleton pivot rigging, and Normal-map texture compression parameters.
+</div>
 
 ---
 
-## Tech Stack
+## 🚀 Experience The Production Canvas
+The deployment is live on Vercel:
+> 🔗 **[ora-site-pi.vercel.app](https://ora-site-pi.vercel.app)**
 
-- **Frontend**: React 19, TypeScript, Tailwind CSS v4, Motion (Framer Motion)
-- **Backend & Middleware**: Express (API serverless middleware), Node.js, `tsx` (development runner)
-- **Compilation**: Vite v6 (static assets), `esbuild` (production server bundle)
-- **Hosting & Infrastructure**: Vercel Serverless Functions (`api/index.ts`), Vercel edge deployment
+*Note: If a `GEMINI_API_KEY` is not present, ORA falls back gracefully to a built-in offline shader database and preloaded rendering presets.*
 
 ---
 
-## Getting Started
+## 🎨 Interactive Workspaces
 
-### Prerequisites
-Ensure you have [Node.js](https://nodejs.org/) installed (v18+ recommended).
+### 1. Active Production Viewport
+An immersive dark-mode 3D viewport showcasing responsive visual effects configuration:
+* **Focal Length Squeeze**: Prime lenses (e.g., *50mm Anamorphic*) and wide-angle cinema grids (*18mm*).
+* **Volumetric Scattering**: Density adjustments for god-rays, rim light beams, and dense neon fog.
+* **Camera Optics**: Live parameters for physical exposure, depth-of-field blur, and chromatic lens aberration.
+* **Environment Presets**: Quick-load files like *Sci-Fi Corridor*, *Rainy Tokyo Alley*, and *Orbital Solitude Station*.
 
-### 1. Installation
-Clone the repository and install all dependencies:
+### 2. Material Synthesis Sandbox
+Describe a material texture surface layout in natural language (e.g., `"wet obsidian metal"`, `"liquid gold"`, `"rough mossy basalt"`), and the engine immediately calculates and outputs:
+* Realistic surface roughness coefficients
+* Conductive Fresnel metallic parameters
+* Custom shader node slot names
+
+### 3. Studio Copilot
+A technical rendering copilot chat panel to answer advanced queries regarding composition, depth-of-field, shader coding, and lighting setups.
+
+### 4. Bento Specs Panel
+Showcases retopology quad loops, keyframe physics solvers, biomechanical skeleton weight mapping, and hardware-accelerated normal map baking.
+
+---
+
+## 🛠️ Architecture & Tech Stack
+
+| Component | Technology | Role |
+| :--- | :--- | :--- |
+| **Frontend UI** | React 19, TypeScript | Implements state management and layout controls |
+| **Animations** | Motion, Lucide Icons | Handles smooth transition physics and micro-interactions |
+| **Styling** | Tailwind CSS v4, Vanilla CSS | Curates sleek dark-theme aesthetics |
+| **API Endpoints** | Express, Node.js | Translates prompts and processes copilot queries |
+| **Compilation** | Vite 6, esbuild | Bundles production assets and runs the development server |
+| **Serverless Route** | Vercel Serverless Function | Wraps Express routing inside `api/index.ts` |
+
+---
+
+## 💻 Local Setup
+
+### 📋 Prerequisites
+Make sure you have **Node.js** (v18+) installed.
+
+### 1. Clone & Install
 ```bash
-git clone https://github.com/Natnael-15/ora-site.git
-cd ora-site
+git clone https://github.com/Natnael-15/Ora-site.git
+cd Ora-site
 npm install
 ```
 
-### 2. Configure Environment Variables
-Rename `.env.example` to `.env.local` or create a `.env` file in the root directory:
+### 2. Configuration (`.env`)
+Create a `.env` file in the root folder:
 ```env
-# Optional: Add your Gemini API Key to enable live generation models
-# If omitted or invalid, ORA defaults gracefully to its procedural offline engines.
-GEMINI_API_KEY=your_gemini_api_key_here
+# Optional: Live generative models key (ORA will fall back to local shaders if omitted)
+GEMINI_API_KEY=your_api_key_here
 ```
 
-### 3. Start Development Server
-Run the local dev task (Vite + Express API server):
+### 3. Run Development Server
 ```bash
 npm run dev
 ```
-Open your browser and navigate to: `http://localhost:3000`
+Open **`http://localhost:3000`** in your browser.
 
-### 4. Build for Production
-To test the production build locally:
+### 4. Build & Run Production Bundle
 ```bash
 npm run build
 npm start
 ```
-This builds the static frontend to `dist/`, bundles `server.ts` to `dist/server.cjs` via `esbuild`, and runs the Node server serving the static files.
 
 ---
 
-## Vercel Serverless Integration
+## 🔗 Vercel Serverless Integration
 
-To allow Express API endpoints to run seamlessly in a serverless environment on Vercel without requiring a dedicated server process, the codebase uses a split routing structure:
-- **`vercel.json`**: Rewrites all `/api/*` traffic directly to the serverless function handler.
-- **`api/index.ts`**: The serverless entry point that initializes the Express app, mounts the schema validation routes, and handles requests without spawning an active listener.
-- **Static Assets**: Vite automatically builds assets to `dist/`, which Vercel serving at the edge.
+To run Express routes in a serverless function structure without maintaining a dedicated listener process, the project maps endpoints via:
+* **`vercel.json`**:
+  ```json
+  {
+    "version": 2,
+    "rewrites": [
+      { "source": "/api/(.*)", "destination": "/api" }
+    ]
+  }
+  ```
+* **`api/index.ts`**: The serverless entry point that boots the Express instance, processes requests dynamically, and responds to Vercel's API gateways.
