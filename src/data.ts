@@ -4,7 +4,7 @@ export const PRESET_SCENES = [
   {
     id: "scifi_corridor",
     name: "Sci-Fi Corridor",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCe0DP4M9vxlAn96jT21EakC7cIpelVf15w4IlE03FoSq4srB8psfAjooGKYnCMn6c57_zT6jNJBBANFKYLbB_tZiJkVviuIVJ_fSUDlMuc8mRhUctUBiEZaZl2UIBpsyK7pJ-cpYzz-TWdntqTNd5gq36OhE_EXBz021nyU-FuOEWTah18v31lvnKwDw-zNtJyPOHBC4fFAjRbBeQtkZSYXc2g7hlomp53v2RrsqSxmZ3ZbvC39lkpf53NKSPQGgt0_U3H2C-FKa3y",
+    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1200",
     description: "Cold metallic framing with glowing cyan and warm sodium lighting leakage.",
     config: {
       sceneName: "SCIFI_CORRIDOR_01.ORA",

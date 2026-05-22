@@ -21,7 +21,7 @@ function getGeminiClient(): GoogleGenAI | null {
         apiKey: apiKey,
         httpOptions: {
           headers: {
-            "User-Agent": "aistudio-build",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
           },
         },
       });
@@ -89,7 +89,7 @@ const FALLBACK_SCENES: Record<string, any> = {
 };
 
 // API Endpoint to Generate Cinematic Render Setup using Gemini API
-app.post("/api/gemini/generate-scene", async (req, res) => {
+app.post("/api/generate-scene", async (req, res) => {
   const { prompt, presetType } = req.body;
   if (!prompt || typeof prompt !== "string") {
     return res.status(400).json({ error: "Missing or invalid prompt parameter." });
@@ -197,7 +197,7 @@ Return a JSON object with this exact typescript structure:
 });
 
 // AI Endpoint: Generate Custom Material / Shader Attributes based on user description
-app.post("/api/gemini/generate-material", async (req, res) => {
+app.post("/api/generate-material", async (req, res) => {
   const { materialPrompt } = req.body;
   if (!materialPrompt || typeof materialPrompt !== "string") {
     return res.status(400).json({ error: "Missing or invalid materialPrompt parameter." });
@@ -277,7 +277,7 @@ Provide the output in structured JSON format matching this schema:
 });
 
 // AI Endpoint: Interactive Rendering Copilot Assistant Chatbot
-app.post("/api/gemini/chat", async (req, res) => {
+app.post("/api/chat", async (req, res) => {
   const { message, activeScene, parameters } = req.body;
   if (!message || typeof message !== "string") {
     return res.status(400).json({ error: "Missing or invalid message parameter." });
@@ -349,7 +349,7 @@ async function startServer() {
 
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`ORA Creative Studio server running on: http://localhost:${PORT}`);
-    console.log(`HMR: ${process.env.DISABLE_HMR !== 'true' ? 'Enabled' : 'Disabled (Agent editing)'}`);
+    console.log(`HMR: ${process.env.DISABLE_HMR !== 'true' ? 'Enabled' : 'Disabled'}`);
   });
 }
 

@@ -117,7 +117,7 @@ export default function App() {
     setSynthFeedback("Consulting neural shader nodes...");
 
     try {
-      const response = await fetch("/api/gemini/generate-material", {
+      const response = await fetch("/api/generate-material", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ materialPrompt })
@@ -148,7 +148,7 @@ export default function App() {
     setIsChatLoading(true);
 
     try {
-      const response = await fetch("/api/gemini/chat", {
+      const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ 
@@ -223,7 +223,7 @@ export default function App() {
     }, 150);
 
     try {
-      const response = await fetch("/api/gemini/generate-scene", {
+      const response = await fetch("/api/generate-scene", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ prompt: promptInput, presetType: selectedPresetId })
@@ -237,7 +237,7 @@ export default function App() {
         setActiveConfig(data.sceneConfig);
       }
     } catch (err) {
-      console.error("Failed to generate scene via Gemini:", err);
+      console.error("Failed to generate scene via ORA Engine:", err);
     } finally {
       setIsRendering(false);
       setRenderProgress(100);
@@ -457,7 +457,7 @@ export default function App() {
             <div>
               <span className="font-mono text-[11px] text-brand-cyan tracking-widest uppercase">01 / LIVE SIMULATION PANELS</span>
               <h2 className="font-display text-3xl font-bold tracking-tight text-white mt-2">Active Production Canvas</h2>
-              <p className="text-sm text-[#cfc4c5]/60 mt-1">Select an environment preset or type below to generate cinematic 3D setup specifications instantly with Gemini AI.</p>
+              <p className="text-sm text-[#cfc4c5]/60 mt-1">Select an environment preset or type below to generate cinematic 3D setup specifications instantly with the ORA Synthesis Engine.</p>
             </div>
 
             {/* Interactive Environment Preset Selectors */}
@@ -591,7 +591,7 @@ export default function App() {
                     </>
                   )}
 
-                  {/* Gemini Render Loading Overlay Screens */}
+                  {/* ORA Engine Render Loading Overlay Screens */}
                   <AnimatePresence>
                     {isRendering && (
                       <motion.div 
@@ -609,7 +609,7 @@ export default function App() {
                           </div>
 
                           <div className="space-y-2">
-                            <h3 className="text-white text-lg font-mono font-medium tracking-wide">GEMINI ARTIST RENDERING...</h3>
+                            <h3 className="text-white text-lg font-mono font-medium tracking-wide">ORA ENGINE SYNTHESIZING...</h3>
                             <p className="font-mono text-xs text-brand-cyan/80 tracking-widest">{renderMilestone}</p>
                           </div>
 
@@ -1008,7 +1008,7 @@ export default function App() {
                     <div className="space-y-4 font-mono text-xs flex flex-col justify-between h-[300px]">
                       <div className="space-y-3">
                         <p className="text-white/40 text-[10px] uppercase leading-relaxed">
-                          Describe a material layout (e.g. wet obsidian metal, corroded gold, warm red terracotta). Gemini will immediately output custom roughness and metallic attributes into Node {activeMaterialIndex + 1}!
+                          Describe a material layout (e.g. wet obsidian metal, corroded gold, warm red terracotta). The ORA Engine will immediately output custom roughness and metallic attributes into Node {activeMaterialIndex + 1}!
                         </p>
                         
                         <form onSubmit={handleSynthesizeMaterial} className="space-y-3">

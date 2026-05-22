@@ -1,6 +1,0 @@
-{
-  "name": "ORA AI",
-  "description": "Premium, minimal, and cinematic Apple-level production studio landing and playground.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
